@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jungle Temple Hunt FPS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="ui-top">
+      <h1>Jungle Temple Hunt FPS</h1>
+      <p>Temple-run inspired jungle ruins with trees, treasure, and combat</p>
+    </section>
+
+    <section class="viewport-wrap">
+      <canvas id="gameCanvas" width="960" height="540" aria-label="Game viewport"></canvas>
+      <div id="crosshair" aria-hidden="true"></div>
+      <div id="overlay" class="overlay">
+        <h2 id="overlayTitle">Click To Start</h2>
+        <p id="overlayBody">WASD move, Mouse aim, Space jump, Shift sprint, Left click shoot, 1/2/3 switch weapon, E use door.</p>
+        <button id="startButton" type="button">Play</button>
+      </div>
+    </section>
+
+    <section class="hud">
+      <div>Level: <span id="levelValue">1/3</span></div>
+      <div>Health: <span id="healthValue">100</span></div>
+      <div>Ammo: <span id="ammoValue">0</span></div>
+      <div>Weapon: <span id="weaponValue">Pistol</span></div>
+      <div>Keys: <span id="keysValue">0</span></div>
+      <div>Treasure: <span id="treasureValue">0/0</span></div>
+      <div>Enemies: <span id="enemyValue">0</span></div>
+      <div>Score: <span id="scoreValue">0</span></div>
+      <div>Best: <span id="bestScoreValue">0</span></div>
+    </section>
+
+    <section class="settings">
+      <label>Sensitivity <input id="sensitivityInput" type="range" min="0.6" max="2.2" step="0.1" value="1" /></label>
+      <label>FOV <input id="fovInput" type="range" min="50" max="90" step="1" value="60" /></label>
+      <label>Volume <input id="volumeInput" type="range" min="0" max="1" step="0.05" value="0.7" /></label>
+    </section>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>

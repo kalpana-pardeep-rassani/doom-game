@@ -1,0 +1,162 @@
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #22283f, #090b12 60%);
+  color: #f2f5ff;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.game-shell {
+  width: min(100%, 1040px);
+  padding: 1rem;
+}
+
+.ui-top h1 {
+  margin: 0;
+  letter-spacing: 0.04em;
+}
+
+.ui-top p {
+  margin: 0.2rem 0 0.8rem;
+  color: #b8c0e8;
+}
+
+.viewport-wrap {
+  position: relative;
+  border: 2px solid #5d6dc4;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+#gameCanvas {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #111;
+}
+
+#crosshair {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#crosshair::before,
+#crosshair::after {
+  content: "";
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+#crosshair::before {
+  width: 2px;
+  height: 26px;
+  left: 12px;
+  top: 0;
+}
+
+#crosshair::after {
+  width: 26px;
+  height: 2px;
+  left: 0;
+  top: 12px;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(3, 5, 12, 0.82);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.7rem;
+  text-align: center;
+  padding: 1rem;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h2 {
+  margin: 0;
+}
+
+.overlay p {
+  margin: 0;
+  color: #ced6fb;
+  max-width: 580px;
+}
+
+.overlay button {
+  border: 0;
+  border-radius: 999px;
+  background: #4f7cff;
+  color: #fff;
+  padding: 0.6rem 1.2rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.overlay button:hover {
+  background: #7296ff;
+}
+
+.hud {
+  margin-top: 0.7rem;
+  display: grid;
+  gap: 0.45rem;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+}
+
+.hud div {
+  background: rgba(17, 21, 36, 0.7);
+  border: 1px solid rgba(108, 122, 186, 0.7);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.settings {
+  margin-top: 0.7rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.settings label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  background: rgba(17, 21, 36, 0.7);
+  border: 1px solid rgba(108, 122, 186, 0.7);
+  border-radius: 8px;
+  padding: 0.55rem 0.7rem;
+}
+
+.settings input {
+  width: 100%;
+}
+
+@media (max-width: 760px) {
+  .hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .settings {
+    grid-template-columns: 1fr;
+  }
+}
